@@ -1,0 +1,52 @@
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.55.0'
+    testImplementation 'io.github.bonigarcia:webdrivermanager:6.4.1'
+
+    testImplementation 'io.cucumber:cucumber-java:7.20.1'
+    testImplementation 'io.cucumber:cucumber-junit:7.20.1'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+configurations {
+    cucumberRuntime {
+        extendsFrom testImplementation, testRuntimeOnly
+    }
+}
+
+test {
+    useJUnit()
+}
+
+def tags = (findProperty('tags') == null) ?
+        'not @exclude' :
+        findProperty('tags') + ' and not @exclude'
+
+tasks.register('cucumber', JavaExec) {
+    description = "Running cucumber test"
+
+    dependsOn assemble, compileTestJava
+
+    mainClass = "io.cucumber.core.cli.Main"
+
+    classpath = configurations.cucumberRuntime +
+            sourceSets.main.output +
+            sourceSets.test.output
+
+    args = [
+            '--plugin', 'html:reports/test-report.html',
+            '--plugin', 'pretty',
+            '--glue', 'com.lintang',
+            '--tags', "${tags}",
+            'src/test/resources'
+    ]
+}
