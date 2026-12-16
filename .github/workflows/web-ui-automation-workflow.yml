@@ -26,7 +26,7 @@ jobs:
 
     # Setup gradlew
     -  name: Setup gradlew
-       run: chmox +x gradlew
+       run: chmod +x gradlew
 
     # Execute gradlew command for running cucumber test
     -  name: Execute Test
