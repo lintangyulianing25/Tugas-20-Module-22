@@ -33,6 +33,10 @@ jobs:
      -  name: Execute Web Automation Test
         run: ./gradlew cucumber
 
+    # Execute API
+     -  name: Execute API Automation
+        run: ./gradlew apiTest
+
     # Upload report
      - name: Upload Web Test Report
        if: always()
