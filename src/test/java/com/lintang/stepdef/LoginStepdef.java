@@ -22,7 +22,6 @@ public class LoginStepdef extends BaseTest {
 
     @Given("user is on login page")
     public void userIsOnLoginPage() {
-        //driver.get("https://www.saucedemo.com/");
         loginPage = new LoginPage(driver);
         loginPage.goToLoginPage();
     }
