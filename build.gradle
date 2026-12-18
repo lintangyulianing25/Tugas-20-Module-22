@@ -60,9 +60,9 @@ tasks.register('cucumber', JavaExec) {
 tasks.register('apiTest', Test) {
     description = "Running API test"
 
-    useTestNG()
-
-    include '**/*TestAPI.class'
+    useTestNG {
+        suites 'src/test/resources/testing.xml'
+    }
 
     reports {
         html.required = true
