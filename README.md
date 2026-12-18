@@ -15,7 +15,8 @@ Skenario Uji:
 3. Boundary Testing : Login dengan mengosongkan username dan password
 
 Menjalankan pengujian:
-./gradlew cucumber
+Web auto : ./gradlew cucumber
+API auto : ./gradlew apiTest
 
 Reports:
 reports/cucumber.html
