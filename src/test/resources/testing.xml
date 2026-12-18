@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="APIAutomation">
+    <test name="APITest">
+        <classes>
+            <class name="com.lintang.apiauto.tests.TestAPI"/>
+        </classes>
+    </test>
+</suite>
